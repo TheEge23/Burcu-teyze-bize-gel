@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burcu Teyze Sürprizi</title>
+<style>
+    /* Genel stiller */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        min-height: 100vh;
+        background: linear-gradient(to bottom, #ffe6f0, #ffccf2);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #ff1493;
+        margin-bottom: 30px;
+    }
+
+    .box {
+        width: 200px;
+        height: 200px;
+        background-color: #ff69b4;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-size: 2em;
+        color: white;
+        transition: transform 0.5s;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 2;
+    }
+    .box:hover {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    .message {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+        color: #ff1493;
+        position: relative;
+        z-index: 2;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    .yes {
+        background-color: #ff1493;
+        color: white;
+    }
+
+    .no {
+        background-color: #ffa6c9;
+        color: white;
+    }
+
+    /* Konfeti parçacıkları */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        opacity: 0.9;
+        z-index: 1;
+        top: -10px;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Uçan küçük kalpler */
+    .flying-heart {
+        position: absolute;
+        font-size: 1em;
+        opacity: 0.8;
+        animation: floatUp linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(0.5); opacity: 1; }
+        100% { transform: translateY(-200px) scale(1.2); opacity: 0; }
+    }
+
+    .final-message {
+        position: absolute;
+        font-size: 3em;
+        color: #ff1493;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        text-align: center;
+        animation: pop 1s forwards;
+        animation-delay: 0.5s;
+    }
+
+    @keyframes pop {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    /* Mobil uyumlu */
+    @media (max-width: 500px) {
+        h1 { font-size: 2em; }
+        .box { width: 150px; height: 150px; font-size: 1.5em; }
+        .message { font-size: 1.2em; }
+        button { font-size: 1em; padding: 8px 15px; }
+    }
+
+</style>
+</head>
+<body>
+
+<h1>Burcu Teyze Sürprizi 🎁</h1>
+<div class="box" id="giftBox">🎁</div>
+<div class="message" id="message"></div>
+<div class="buttons" id="buttons" style="display: none;">
+    <button class="yes" id="yesBtn">Evet</button>
+    <button class="no" id="noBtn">Hayır</button>
+</div>
+
+<script>
+let clickCount = 0;
+const box = document.getElementById('giftBox');
+const message = document.getElementById('message');
+const buttons = document.getElementById('buttons');
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+
+function randomColor() {
+    return `hsl(${Math.random()*360}, 100%, 60%)`;
+}
+
+function randomX(max) {
+    return Math.random() * max + 'px';
+}
+
+box.addEventListener('click', () => {
+    clickCount++;
+    if(clickCount === 2){
+        message.textContent = "Burcu teyze bize gelir misiiiiinnnnn?";
+        buttons.style.display = 'flex';
+    }
+});
+
+noBtn.addEventListener('click', () => {
+    message.textContent = "Lütfen gel çok sıkıldım 😢";
+    noBtn.style.display = 'none';
+});
+
+yesBtn.addEventListener('click', () => {
+    message.textContent = "Yeeey! Burcu teyze geliyor! 🎉";
+    box.style.transform = 'scale(0) rotate(-720deg)';
+
+    // Sürekli konfeti üret
+    const confettiInterval = setInterval(() => {
+        for(let i=0; i<5; i++){
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = randomX(window.innerWidth);
+            confetti.style.backgroundColor = randomColor();
+            confetti.style.width = (5+Math.random()*10) + 'px';
+            confetti.style.height = confetti.style.width;
+            confetti.style.animationDuration = (2+Math.random()*2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.remove(); }, 3000);
+        }
+
+        // Uçan kalpler
+        for(let i=0; i<3; i++){
+            const heart = document.createElement('div');
+            heart.className = 'flying-heart';
+            heart.textContent = '💖';
+            heart.style.left = randomX(window.innerWidth);
+            heart.style.top = randomX(100);
+            heart.style.fontSize = (10 + Math.random()*20)+'px';
+            heart.style.animationDuration = (2 + Math.random()*3)+'s';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 3000);
+        }
+    }, 200);
+
+    // Final mesaj
+    setTimeout(() => {
+        const finalMsg = document.createElement('div');
+        finalMsg.className = 'final-message';
+        finalMsg.textContent = "Dünyanın en güzel annesine ❤️";
+        document.body.appendChild(finalMsg);
+    }, 1000);
+});
+</script>
+
+</body>
+</html>
